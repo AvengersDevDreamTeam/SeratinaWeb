@@ -15,6 +15,10 @@
         "run": { "serviceId": "seratina-be", "region": "europe-west8" }
       },
       {
+        "source": "/votazione/**",
+        "run": { "serviceId": "seratina-be", "region": "europe-west8" }
+      },
+      {
         "source": "/sitemap-eventi.xml",
         "run": { "serviceId": "seratina-be", "region": "europe-west8" }
       }

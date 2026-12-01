@@ -1,6 +1,6 @@
 // PostHog Cloud EU, cookieless_mode 'always': nothing stored in the browser (no consent banner); PostHog derives a
 // daily-rotating visitor id server-side. Requires "Enable cookieless tracking" in project settings, else events are dropped.
-// Only pageviews and store badge clicks are sent, to stay inside the free plan (1M events/month).
+// Only pageviews, store badge clicks and, on poll pages, poll_voted / poll_open_app_click are sent (free plan: 1M events/month).
 (function () {
   var POSTHOG_KEY = 'phc_yiexZnSu2YP8jNUV3Pr8ounDWvLYuy7RQYBeUFn4CVr3';
   if (POSTHOG_KEY === 'phc_REPLACE_ME') return;

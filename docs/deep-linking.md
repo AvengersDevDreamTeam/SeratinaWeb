@@ -54,6 +54,8 @@ La pagina **non** apre l'app automaticamente: l'apertura avviene solo con il pul
    - **Prossime serate al locale**: tutte le serate future dello stesso locale, con le stesse card dell'elenco. Sono tutte nell'HTML; se sono più di 6 si vedono le prime 6 e *"Mostra tutte le N serate"* apre le altre senza altre richieste al server. Link *"Tutti gli eventi a {città}"* (`eventi.html?city=...`).
 3. **Pulsanti**:
    - *"Apri nell'app Seratina"*: `seratina://event/{id}`.
+
+La pagina della votazione di gruppo (`/votazione/{id}`) segue lo stesso schema: il link condiviso è sempre HTTPS e il pulsante *"Vota con l'app Seratina"* apre `seratina://votazione/{id}`, senza fallback verso gli store.
    - *"Condividi serata"*: Web Share API se disponibile, altrimenti copia di `https://seratina.org/eventi/{id}` negli appunti.
 4. **Evento inesistente**: risposta 404 con `noindex, follow`, messaggio *"Serata non trovata"* e pulsante verso l'elenco.
 

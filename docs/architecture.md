@@ -42,7 +42,7 @@ Tutte le chiamate vanno all'API pubblica di Seratina, il cui indirizzo è defini
 - **Elenco**: `GET /events` con parametri `category`, `zone`, `date` (`oggi`, `domani`, `weekend`), `search`, `latitude`/`longitude` (pulsante "Vicino a me"), `page`, `page_size`. "Carica altre serate" richiede la pagina successiva.
 - **Zone**: `GET /events/zones` popola il selettore della città.
 - **Card come link**: ogni card è un `<a href="/eventi/ID">` verso la pagina evento renderizzata lato server (vedi [deep-linking.md](deep-linking.md)).
-- **Stili condivisi**: token, header, griglia e card evento, pulsante "Carica altre serate" e footer sono in `assets/site.css`, usato da `eventi.html` e dal template `evento.html`. Gli stili propri di ciascuna pagina restano inline.
+- **Stili condivisi**: token, header, griglia e card evento, pulsante "Carica altre serate" e footer sono in `assets/site.css`, usato da `eventi.html` e dal template `evento.html`. Gli stili propri di ciascuna pagina restano inline, tranne la pagina votazione (`assets/votazione.css`, collegato dal backend). Quando cambia `votazione.css` va pubblicato il sito prima del backend.
 - **Prezzo**: se l'evento ha più tariffe diverse, la scheda mostra "A partire da €X" con il prezzo minimo; l'elenco delle tariffe resta sotto.
 - **Menu mobile**: sotto 769px i link della barra sono sostituiti dal pulsante ☰, che apre il menu a schermo intero di `system.css`.
 
@@ -68,6 +68,7 @@ Firebase Hosting (progetto `gen-lang-client-0131025154`) serve `https://seratina
 
 `firebase.json` pubblica la radice del repo (esclusi `docs/`, `README.md` e i file nascosti) e inoltra al servizio Cloud Run `seratina-be` (`europe-west8`), con il path invariato:
 - `/eventi/**`: pagina evento renderizzata lato server.
+- `/votazione/**`: pagina della votazione di gruppo, renderizzata lato server dallo stesso template `evento.html` (`Cache-Control: no-store`, quindi mai in cache). I suoi stili sono in `assets/votazione.css`; l'immagine di anteprima WhatsApp è `assets/share-votazione.jpg`.
 - `/sitemap-eventi.xml`: sitemap degli eventi.
 
 I file statici hanno la precedenza sui rewrite, quindi `eventi.html` resta servito come file. Le risposte del backend sono messe in cache dalla CDN di Firebase (`s-maxage=3600`).

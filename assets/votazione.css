@@ -28,7 +28,10 @@
   object-fit: cover; filter: blur(18px) brightness(.55); }
 .pv-option .event-poster-img.pv-poster { position: relative; object-fit: contain; }
 .pv-option:hover .event-poster-img { transform: none; }
-.pv-check { position: absolute; top: 12px; left: 12px; z-index: 1; width: 38px; height: 38px; border-radius: 50%;
+/* Fuori dalla locandina, così non copre il testo stampato sull'immagine */
+.pv-option .event-card-body { position: relative; }
+.pv-option .event-info-col { padding-right: 46px; }
+.pv-check { position: absolute; top: 14px; right: 16px; z-index: 1; width: 38px; height: 38px; border-radius: 50%;
   border: 1px solid var(--border); background: var(--surface-card); display: grid; place-items: center; color: var(--ink); }
 .pv-check svg { width: 18px; height: 18px; opacity: .35; }
 .pv-option:has(input:checked) .pv-check { background: var(--magenta); border-color: var(--magenta); color: #0f0f14; }
@@ -44,4 +47,4 @@
 .pv-voters:empty { display: none; }
 .pv-msg { min-height: 1.4em; font-size: 14px; color: var(--mint); }
 .pv-msg.is-error { color: var(--magenta); }
-.pv-or { margin-top: 20px; text-align: center; color: var(--muted); font-size: 14px; display: grid; gap: 10px; }
+.pv-app { max-width: 640px; }

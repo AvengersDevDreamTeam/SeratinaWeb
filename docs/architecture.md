@@ -16,9 +16,9 @@ Questo documento descrive l'architettura del sito statico **SeratinaWeb** (`http
 
 | File | Scopo | API usate |
 |---|---|---|
-| **`index.html`** | Landing page: Hero triptych (pulsanti `App Store` / `Google Play`, ancora `#scarica`), 4 schermate app (`#anteprima`), sezione "Tutta la vita notturna a portata di mappa" (`#scopri`), card social TikTok/Instagram (`#social`), newsletter + footer (`#newsletter`). Reindirizza i link legacy `/?event=ID` a `/eventi/ID`. | `POST /newsletter/subscribe` |
-| **`eventi.html`** | Ricerca eventi: elenco paginato con ricerca, filtri (zona, data, categoria) e ordinamento GPS. Le card portano alla pagina evento `/eventi/ID`. | `GET /events`, `GET /events/zones` |
-| **`evento.html`** | Template della pagina evento: header, footer, stili e segnaposto `SSR:HEAD` / `SSR:MAIN`. Lo riempie SeratinaBE per servire `/eventi/{id}`; il file grezzo è `noindex`. Usa solo percorsi assoluti (`/assets/...`, `/eventi.html`), perché la pagina vive sotto `/eventi/`. | Nessuna (lo scarica il backend) |
+| **`index.html`** | Landing page: header con voci Eventi, Città (`/eventi/citta`), Schermate, Come funziona, Social, Newsletter, Gestori; Hero triptych (pulsanti `App Store` / `Google Play`, ancora `#scarica`), 4 schermate app (`#anteprima`), sezione "Tutta la vita notturna a portata di mappa" (`#scopri`), card social TikTok/Instagram (`#social`), newsletter + footer (`#newsletter`). Reindirizza i link legacy `/?event=ID` a `/eventi/ID`. | `POST /newsletter/subscribe` |
+| **`eventi.html`** | Ricerca eventi: elenco paginato con ricerca, filtri (zona, data, categoria) e ordinamento GPS. Le card portano alla pagina evento `/eventi/ID`; link "Sfoglia gli eventi per città" a `/eventi/citta`. | `GET /events`, `GET /events/zones` |
+| **`evento.html`** | Template della pagina evento: header, footer, stili e segnaposto `SSR:HEAD` / `SSR:MAIN`. Lo riempie SeratinaBE per servire `/eventi/{id}` e le pagine città e locale (`/eventi/citta`, `/eventi/citta/{slug}`, `/eventi/locale/{username}`, stili `ls-*`); il file grezzo è `noindex`. Usa solo percorsi assoluti (`/assets/...`, `/eventi.html`), perché la pagina vive sotto `/eventi/`. | Nessuna (lo scarica il backend) |
 | **`gestori.html`** | Modulo per i titolari dei locali: verifica o correzione dei dati, rivendicazione della scheda o diritto di opposizione (Opt-Out GDPR Art. 21). | `POST /gestori/richiesta` |
 | **`privacy.html`** | Informativa sul trattamento dei dati personali (GDPR, Apple App Store, Google Play Data Safety). | — |
 | **`terms.html`** | Termini di servizio e clausola di non responsabilità sui dati aggregati. | — |
@@ -67,7 +67,7 @@ Il comportamento SEO della pagina evento è descritto in [seo.md](seo.md).
 Firebase Hosting (progetto `gen-lang-client-0131025154`) serve `https://seratina.org` con HTTPS; `www` e `http` sono reindirizzati a `https://seratina.org`. Il workflow `.github/workflows/firebase-hosting.yml` pubblica a ogni push su `main` con il secret `FIREBASE_SERVICE_ACCOUNT`. Lo sviluppo avviene su `develop`: le modifiche vanno online solo dopo il merge in `main`.
 
 `firebase.json` pubblica la radice del repo (esclusi `docs/`, `README.md` e i file nascosti) e inoltra al servizio Cloud Run `seratina-be` (`europe-west8`), con il path invariato:
-- `/eventi/**`: pagina evento renderizzata lato server.
+- `/eventi/**`: pagina evento e pagine città e locale, renderizzate lato server.
 - `/votazione/**`: pagina della votazione di gruppo, renderizzata lato server dallo stesso template `evento.html` (`Cache-Control: no-store`, quindi mai in cache). I suoi stili sono in `assets/votazione.css`; l'immagine di anteprima WhatsApp è `assets/share-votazione.jpg`.
 - `/sitemap-eventi.xml`: sitemap degli eventi.
 

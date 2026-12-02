@@ -42,7 +42,7 @@ La pagina **non** apre l'app automaticamente: l'apertura avviene solo con il pul
 
 ## 3. La Pagina Evento
 
-1. **Struttura**: header e footer del sito (dal template `evento.html`), breadcrumb `Home › Eventi › {città} › {titolo}`.
+1. **Struttura**: header e footer del sito (dal template `evento.html`), breadcrumb `Home › Eventi › {città} › {titolo}` (la città porta a `/eventi/citta/{slug}`).
 2. **Contenuto**:
    - Locandina intera, senza ritaglio.
    - Badge di categoria (`Club`, `Musica`, `Festival`, `Aperitivo`, `Arte`) e badge *"Evento concluso"* se la data è passata.
@@ -50,8 +50,8 @@ La pagina **non** apre l'app automaticamente: l'apertura avviene solo con il pul
    - Data in italiano, orario di inizio, locale, indirizzo e pulsante *"Mappe"* (Google Maps).
    - Ingresso: `Gratuito`, prezzo singolo (`€X`) oppure *"A partire da €X"* se ci sono più tariffe diverse. Con più di una tariffa, la sezione *"Tipologie di ingresso"* mostra una card a forma di biglietto per tariffa, dalla più economica (badge *"Più conveniente"*), con il pulsante *"Acquista biglietti"* se c'è il link di vendita.
    - Descrizione completa dell'evento.
-   - **Il locale**: logo (o l'iniziale se manca), nome, indirizzo, città, regione, `@username`, link a Google Maps e al profilo Instagram.
-   - **Prossime serate al locale**: tutte le serate future dello stesso locale, con le stesse card dell'elenco. Sono tutte nell'HTML; se sono più di 6 si vedono le prime 6 e *"Mostra tutte le N serate"* apre le altre senza altre richieste al server. Link *"Tutti gli eventi a {città}"* (`eventi.html?city=...`).
+   - **Il locale**: logo (o l'iniziale se manca), nome con link alla pagina del locale (`/eventi/locale/{username}`), indirizzo, città, regione, `@username`, link a Google Maps e al profilo Instagram.
+   - **Prossime serate al locale**: tutte le serate future dello stesso locale, con le stesse card dell'elenco. Sono tutte nell'HTML; se sono più di 6 si vedono le prime 6 e *"Mostra tutte le N serate"* apre le altre senza altre richieste al server. Link *"Tutti gli eventi a {città}"* (`/eventi/citta/{slug}`).
 3. **Pulsanti**:
    - *"Apri nell'app Seratina"*: `seratina://event/{id}`.
 

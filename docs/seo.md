@@ -55,7 +55,7 @@ Servono a due cose: dare a ogni `/eventi/ID` link interni nell'HTML (prima Googl
 
 Tutte le serate sono nell'HTML anche quando sono nascoste dietro "Mostra tutte".
 
-**Soglia.** Città e locali con meno di 3 serate future hanno `noindex, follow` e non sono in sitemap, ma restano linkati (elenco città, griglia locali), così chi naviga li trova e Google non vede centinaia di pagine quasi vuote.
+**Soglia.** Basta una serata futura perché una pagina città o locale sia indicizzabile e in sitemap (`MIN_INDEXABLE_EVENTS = 1` in SeratinaBE): molti club pubblicano solo il weekend successivo. Senza serate la pagina ha `noindex, follow`, ma resta linkata dalla griglia dei locali della pagina città.
 
 **Da dove arrivano i link.** Voce "Città" nell'header (`index.html`, `eventi.html`, template `evento.html`), link "Eventi per città" nel footer, link alle città principali nella sezione `#scopri` di `index.html`, link "Sfoglia gli eventi per città" in `eventi.html`, breadcrumb e nome del locale nelle pagine evento.
 
@@ -66,7 +66,7 @@ Tutte le serate sono nell'HTML anche quando sono nascoste dietro "Mostra tutte".
 ## 4. Sitemap e Robots
 
 - **`sitemap.xml`** (statica): home, `eventi.html`, `gestori.html`, `privacy.html`, `terms.html`.
-- **Sitemap degli eventi** (`https://seratina.org/sitemap-eventi.xml`): generata dal backend e servita tramite il rewrite di Firebase Hosting; contiene un URL `/eventi/ID` per ogni serata di oggi e dei giorni successivi (fuso Europe/Rome), più `/eventi/citta` e le pagine città e locale con almeno 3 serate. Il `lastmod` è la data di inserimento dell'evento (`scraped_at`), mai la data della serata: Google ignora i `lastmod` futuri. È sullo stesso host del sito, quindi si invia dalla proprietà `seratina.org` di Google Search Console.
+- **Sitemap degli eventi** (`https://seratina.org/sitemap-eventi.xml`): generata dal backend e servita tramite il rewrite di Firebase Hosting; contiene un URL `/eventi/ID` per ogni serata di oggi e dei giorni successivi (fuso Europe/Rome), più `/eventi/citta` e le pagine città e locale con almeno una serata. Il `lastmod` è la data di inserimento dell'evento (`scraped_at`), mai la data della serata: Google ignora i `lastmod` futuri. È sullo stesso host del sito, quindi si invia dalla proprietà `seratina.org` di Google Search Console.
 - **`robots.txt`**: consente tutto tranne `delete-account.html` e `unsubscribe.html`; autorizza esplicitamente i crawler AI (`GPTBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, `Applebot-Extended`) e dichiara entrambe le sitemap.
 
 ---

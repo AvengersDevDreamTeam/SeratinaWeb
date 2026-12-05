@@ -57,7 +57,7 @@ La pagina **non** apre l'app automaticamente: l'apertura avviene solo con il pul
 
 La pagina della votazione di gruppo (`/votazione/{id}`) segue lo stesso schema: il link condiviso è sempre HTTPS e il pulsante *"Vota con l'app Seratina"* apre `seratina://votazione/{id}`, senza fallback verso gli store.
    - *"Condividi serata"*: Web Share API se disponibile, altrimenti copia di `https://seratina.org/eventi/{id}` negli appunti.
-4. **Evento inesistente**: risposta 404 con `noindex, follow`, messaggio *"Serata non trovata"* e pulsante verso l'elenco.
+4. **Evento inesistente**: risposta 410 Gone (le serate passate vengono cancellate dallo scraper) con `noindex, follow`, messaggio *"Serata non trovata"* e pulsante verso l'elenco.
 
 Lo script del template gestisce solo il menu mobile, il pulsante Condividi e *"Mostra tutte le serate"*; tutto il resto è HTML generato dal server.
 

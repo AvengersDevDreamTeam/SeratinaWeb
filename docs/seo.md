@@ -35,7 +35,7 @@ Ogni serata ha un solo URL: `https://seratina.org/eventi/ID`.
 Non serve eseguire JavaScript, quindi la pagina si indicizza come una pagina statica. Le risposte restano in cache sulla CDN di Firebase per un'ora (`s-maxage=3600`).
 
 **Stati della pagina:**
-- **Evento inesistente**: 404 con `noindex, follow`.
+- **Evento inesistente**: 410 Gone con `noindex, follow`. Lo scraper cancella le serate passate: il 410 dice a Google che la pagina non tornerà.
 - **Evento passato**: 200 con il badge "Evento concluso". La pagina resta indicizzabile e non perde il valore accumulato.
 
 **Template `evento.html`.** È pubblico (il backend lo scarica da `https://seratina.org/evento.html`), ma il blocco `<!--SSR:HEAD-->` contiene `<meta name="robots" content="noindex">`: il file grezzo non si indicizza, mentre nelle pagine generate il backend sostituisce l'intero blocco.

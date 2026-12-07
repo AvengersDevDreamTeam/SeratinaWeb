@@ -244,7 +244,7 @@
       <img src="assets/logo.png" alt="Seratina" class="logo">
       <div class="badge">Privacy & Termini</div>
       <h1>Informativa sulla Privacy & Termini d'Uso</h1>
-      <p class="subtitle">Ultimo aggiornamento: Dicembre 2026 &bull; Versione 1.11</p>
+      <p class="subtitle">Ultimo aggiornamento: Dicembre 2026 &bull; Versione 1.12</p>
     </header>
 
     <!-- 1. Titolare -->
@@ -294,7 +294,7 @@
       <p><strong>Finalità:</strong> Consentire la creazione della sessione utente, la sincronizzazione cloud dei tuoi eventi preferiti, dei locali salvati e delle preferenze di notifica serate su tutti i tuoi dispositivi, nonché l'invio di proposte o feedback alla community.</p>
 
       <h3>b. Modalità Ospite (Guest Mode)</h3>
-      <p>Se utilizzi l'applicazione in modalità Ospite, non è richiesta alcuna registrazione o conferimento di dati personali. Gli eventi preferiti, i locali salvati e le relative preferenze di notifica vengono conservati esclusivamente nella memoria locale protetta del tuo smartphone, senza alcuna trasmissione ai nostri server.</p>
+      <p>Se utilizzi l'applicazione in modalità Ospite, non è richiesta alcuna registrazione o conferimento di dati personali. Gli eventi preferiti, i locali salvati e le relative preferenze di notifica vengono conservati esclusivamente nella memoria locale protetta del tuo smartphone e non vengono salvati sui nostri server. Gli identificativi degli eventi e dei locali salvati vengono inviati ai server solo per calcolare i suggerimenti della sezione "Per te" e non vengono memorizzati (vedi punto h).</p>
 
       <h3>c. Contributi Utente (Segnalazioni di locali e Feedback)</h3>
       <p>I suggerimenti di locali da aggiungere e i messaggi di miglioramento inviati dagli utenti autenticati vengono salvati per consentire al nostro team di verificare i dati e migliorare il servizio.</p>
@@ -335,6 +335,17 @@
         <li><strong>Opposizione (Opt-Out):</strong> puoi disattivare in qualsiasi momento tutte le statistiche dall'app nella scheda <em>Profilo &gt; Statistiche di utilizzo</em>. Al momento della disattivazione l'app invia un unico evento che registra la scelta (senza altri dati d'uso); da quel momento non invia più alcun evento.</li>
         <li><strong>Opposizione per il sito web:</strong> poiché il sito non memorizza alcun identificativo sul tuo dispositivo, non è possibile disattivare le statistiche da una singola pagina; puoi opporti scrivendo a <a href="mailto:info@seratina.org">info@seratina.org</a> oppure bloccando gli script di terze parti nel tuo browser.</li>
       </ul>
+
+      <h3>h. Suggerimenti "Per te"</h3>
+      <p>Nella Home dell'app la sezione <strong>"Per te"</strong> propone serate scelte automaticamente in base a come usi l'app. Funziona anche in modalità Ospite e senza creare un profilo sul server:</p>
+      <ul>
+        <li><strong>Dati conservati sul telefono:</strong> gli ultimi 50 eventi che hai aperto (identificativo, categoria, città o zona e locale) e fino a 20 zone scelte nei filtri, con il numero di volte in cui le hai scelte. Quando i limiti sono raggiunti, i dati più vecchi o meno usati vengono sostituiti dai nuovi.</li>
+        <li><strong>Dati inviati al server:</strong> quando apri la Home, l'app invia ai nostri server un riepilogo di questi dati (categorie e zone con i relativi conteggi, identificativi degli eventi aperti, degli eventi e dei locali salvati) e, solo se hai concesso il permesso di geolocalizzazione, la posizione arrotondata a circa 1 km. Il server li usa unicamente per ordinare le serate da mostrarti e <strong>non li salva</strong>: non vengono associati al tuo account né scritti nel database o nei log tecnici.</li>
+        <li><strong>Nessun effetto giuridico:</strong> la selezione serve solo a ordinare i contenuti mostrati e non produce decisioni che ti riguardano ai sensi dell'Art. 22 GDPR.</li>
+        <li><strong>Base giuridica:</strong> <em>legittimo interesse</em> a offrire contenuti pertinenti e a migliorare l'esperienza d'uso (Art. 6, par. 1, lett. f, GDPR).</li>
+        <li><strong>Cancellazione:</strong> i dati sul telefono vengono cancellati quando esci dall'account, quando elimini l'account o disinstalli l'app.</li>
+        <li><strong>Opposizione:</strong> puoi opporti in qualsiasi momento scrivendo a <a href="mailto:info@seratina.org">info@seratina.org</a>; per cancellare subito i dati raccolti sul telefono puoi uscire dall'account dalla scheda <em>Profilo</em>.</li>
+      </ul>
     </div>
 
     <!-- 4. Aggregazione Eventi Pubblici e Artisti/DJ -->
@@ -373,6 +384,7 @@
         <li><strong>Newsletter:</strong> consenso (Art. 6, par. 1, lett. a, GDPR). Conservazione fino alla disiscrizione.</li>
         <li><strong>Dati degli eventi pubblici e nomi di artisti / DJ:</strong> legittimo interesse (Art. 6, par. 1, lett. f, GDPR), come descritto nella sezione 4. I dati sono conservati per il tempo necessario a mostrare gli eventi nel catalogo, salvo richiesta di rimozione.</li>
         <li><strong>Statistiche di utilizzo:</strong> legittimo interesse al miglioramento del servizio (Art. 6, par. 1, lett. f, GDPR), come descritto nella sezione 3.g. Gli eventi sono conservati per il periodo di retention predefinito del fornitore (PostHog) e puoi opporti in qualsiasi momento dall'app (<em>Profilo &gt; Statistiche di utilizzo</em>).</li>
+        <li><strong>Suggerimenti "Per te":</strong> legittimo interesse (Art. 6, par. 1, lett. f, GDPR), come descritto nella sezione 3.h. I dati restano sul telefono fino all'uscita dall'account, all'eliminazione dell'account o alla disinstallazione dell'app; sul server sono usati solo per rispondere alla richiesta e non vengono conservati.</li>
         <li><strong>Log tecnici dei server:</strong> legittimo interesse alla sicurezza e al funzionamento del servizio (Art. 6, par. 1, lett. f, GDPR). Possono contenere indirizzo IP e dati della richiesta e sono conservati per il periodo di retention predefinito dei fornitori di infrastruttura (Google Cloud), di norma non oltre 30 giorni.</li>
       </ul>
       <p>Il conferimento dei dati per la creazione dell'account è facoltativo: senza di esso puoi comunque usare l'app in modalità Ospite.</p>

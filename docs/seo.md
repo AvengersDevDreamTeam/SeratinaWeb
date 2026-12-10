@@ -28,7 +28,7 @@ Ogni serata ha un solo URL: `https://seratina.org/eventi/ID`.
 
 **Pagina renderizzata lato server.** Firebase Hosting inoltra `/eventi/**` al backend su Cloud Run (`GET /eventi/{id}`, `event_page_renderer.py` in SeratinaBE). Il backend riempie il template `evento.html` di questo repo, quindi la pagina ha header, footer e stili del sito. Google riceve già nell'HTML:
 - `<title>` (`{titolo} @ {locale} — Seratina`), description, canonical, Open Graph e Twitter Card;
-- schema `Event` e `BreadcrumbList` in JSON-LD;
+- schema `Event` e `BreadcrumbList` in JSON-LD. In `Event`, `startDate` ha l'offset del fuso di Roma (`+01:00`/`+02:00`), altrimenti Google può leggerlo come UTC. `organizer.url` e `location.url` puntano alla pagina del locale; `offers.url` punta al link dei biglietti, se c'è;
 - `<h1>`, locandina, data, orario, locale, indirizzo, prezzo e descrizione;
 - link interni: breadcrumb (la città porta alla pagina città), nome del locale verso la pagina del locale e tutte le prossime serate dello stesso locale (anche quelle nascoste dietro "Mostra tutte", che restano nell'HTML).
 
@@ -55,7 +55,11 @@ Servono a due cose: dare a ogni `/eventi/ID` link interni nell'HTML (prima Googl
 
 Tutte le serate sono nell'HTML anche quando sono nascoste dietro "Mostra tutte".
 
-**Soglia.** Basta una serata futura perché una pagina città o locale sia indicizzabile e in sitemap (`MIN_INDEXABLE_EVENTS = 1` in SeratinaBE): molti club pubblicano solo il weekend successivo. Senza serate la pagina ha `noindex, follow`, ma resta linkata dalla griglia dei locali della pagina città.
+**Soglia.**
+- **Città**: è indicizzabile e in sitemap solo con almeno 3 serate future (`MIN_INDEXABLE_EVENTS = 3` in SeratinaBE). Con 1-2 serate è una pagina povera: ha `noindex, follow`, ma resta linkata dall'elenco città.
+- **Locali**: sono sempre indicizzabili e in sitemap, anche senza serate (in quel caso la pagina mostra "Nessuna serata in programma" e il link alla città). Le ricerche reali in Search Console sono "nome locale + città" e le pagine evento scadono (410): la pagina del locale è quella che accumula valore nel tempo.
+
+**Testi.** Title del locale "{locale} {città}: serate, eventi e biglietti", nello stesso ordine delle ricerche. Nelle pagine città: "ad" davanti alle città che iniziano per A ("ad Afragola") e singolare corretto ("1 serata", "1 locale").
 
 **Da dove arrivano i link.** Voce "Città" nell'header (`index.html`, `eventi.html`, template `evento.html`), link "Eventi per città" nel footer, link alle città principali nella sezione `#scopri` di `index.html`, link "Sfoglia gli eventi per città" in `eventi.html`, breadcrumb e nome del locale nelle pagine evento.
 
@@ -66,7 +70,7 @@ Tutte le serate sono nell'HTML anche quando sono nascoste dietro "Mostra tutte".
 ## 4. Sitemap e Robots
 
 - **`sitemap.xml`** (statica): home, `eventi.html`, `gestori.html`, `privacy.html`, `terms.html`.
-- **Sitemap degli eventi** (`https://seratina.org/sitemap-eventi.xml`): generata dal backend e servita tramite il rewrite di Firebase Hosting; contiene un URL `/eventi/ID` per ogni serata di oggi e dei giorni successivi (fuso Europe/Rome), più `/eventi/citta` e le pagine città e locale con almeno una serata. Il `lastmod` è la data di inserimento dell'evento (`scraped_at`), mai la data della serata: Google ignora i `lastmod` futuri. È sullo stesso host del sito, quindi si invia dalla proprietà `seratina.org` di Google Search Console.
+- **Sitemap degli eventi** (`https://seratina.org/sitemap-eventi.xml`): generata dal backend e servita tramite il rewrite di Firebase Hosting; contiene un URL `/eventi/ID` per ogni serata di oggi e dei giorni successivi (fuso Europe/Rome), più `/eventi/citta`, le pagine città con almeno 3 serate e le pagine di tutti i locali. Il `lastmod` è la data di inserimento dell'evento (`scraped_at`), mai la data della serata: Google ignora i `lastmod` futuri. È sullo stesso host del sito, quindi si invia dalla proprietà `seratina.org` di Google Search Console.
 - **`robots.txt`**: consente tutto tranne `delete-account.html` e `unsubscribe.html`; autorizza esplicitamente i crawler AI (`GPTBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, `Applebot-Extended`) e dichiara entrambe le sitemap.
 
 ---

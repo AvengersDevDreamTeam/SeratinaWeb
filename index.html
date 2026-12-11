@@ -134,13 +134,23 @@
       margin: auto;
     }
     /* Phones: the collage is wide and short, so the set takes all of it and the phone keeps its
-       shape from its height (aspect-ratio) instead of its % width; set 1 docks the phone right */
+       shape from its height (aspect-ratio) instead of its % width. Phone and side pieces meet at the
+       centre (set 1: phone right of it; sets 2-3 mirrored), and the side pieces get smaller text so
+       the phone stays the subject */
     @media (max-width: 639px) {
       .ly-collage { --set-w: 100cqw; --set-h: 100cqh; }
       .ly-collage .ly-piece.pc-phone { width: auto !important; aspect-ratio: 9 / 20; }
-      .ly-collage > .ly-collage__set:first-child .ly-piece.pc-phone { left: auto !important; right: 4%; }
-      /* set 1's side pieces run up to the phone (its width is 92% x 9/20 = 41.4% of the set's height) */
-      .ly-collage > .ly-collage__set:first-child .ly-piece:not(.pc-phone) { width: calc(92% - 41.4cqh) !important; }
+      .ly-collage > .ly-collage__set:first-child .ly-piece.pc-phone { left: 52% !important; }
+      .ly-collage > .ly-collage__set:first-child .ly-piece:not(.pc-phone) { left: auto !important; right: 50%; width: 40% !important; }
+      .ly-collage > .ly-collage__set:not(:first-child) .ly-piece.pc-phone { left: auto !important; right: 52%; }
+      .ly-collage > .ly-collage__set:not(:first-child) .ly-piece:not(.pc-phone) { left: 52% !important; width: 40% !important; }
+      .ly-collage .ly-piece:is(.pc-card, .pc-pills, .pc-corner) { font-size: 11px; padding: 8px 10px; gap: 5px; }
+      .ly-collage .ly-piece.pc-card strong { font-size: 13px; }
+      .ly-collage .ly-piece.pc-corner b { font-size: 12px; }
+      .ly-collage .pc-card__kicker, .ly-collage .pc-corner span, .ly-collage .pc-calgrid { font-size: 10px; }
+      .ly-collage .pc-card__btn { font-size: 10px; padding: 5px 8px; margin-top: 2px; }
+      .ly-collage .pc-pills__row { gap: 4px; }
+      .ly-collage .pc-pills__chip { font-size: 10px; padding: 3px 7px; }
     }
     /* Very short phones (collage at its 180px floor): the lower side pieces would spill past the set */
     @container (max-height: 199px) {
